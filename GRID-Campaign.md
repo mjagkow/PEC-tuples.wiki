@@ -33,9 +33,19 @@ You may also consider changing the number of events per one CRAB job, which is s
 In order to run the tasks:
 
     # Use the JSON file corresponding to your part of the GRID campaign
-    crabSubmit -t crabConfig.py samples.json
+    crabSubmit.py -t crabConfig.py samples.json
 
 This will create multiple directories starting with `crab_`, which correspond to their CRAB tasks. You can monitor the tasks using [web-dashboard](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis), or executing
 
     # Put your task name here
     crab status -d crab_SingleMuB
+
+Some of your jobs may and likely will fail for various reasons not related to the code of the package. In this case remote GRID scheduler should resubmit these tasks automatically. If this is not happening and you don't have (or there are few) other active jobs, you may resubmit them manualy:
+
+    # Your task name here
+    crab resubmit -d crab_SingleMuB
+
+This command will resubmit **only** jobs with `Failed` status, other jobs and their results will stay untouched unless you `crab --force resubmit` them. In this case you're required to provided a list of job ids for resubmition i.e.:
+
+    crab --force resubmit -d crab_SingleMuB --jobids=1,23,44,82
+
