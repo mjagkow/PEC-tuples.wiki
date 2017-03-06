@@ -20,20 +20,20 @@ This will produce few JSON files:
     crab_SingleMuB/report.txt
 
     # Lumi JSON with all runs available in the dataset
-    crab_SingleMuB/results/inputDatasetLumis.json
+    **crab_SingleMuB/results/inputDatasetLumis.json**
 
     # Lumi JSON with all lumis set to be processed; 
     # Differs from inputDatasetLumis only if lumi mask had been provided during the submission
-    crab_SingleMuB/results/lumisToProcess.json
+    **crab_SingleMuB/results/lumisToProcess.json**
 
     # Lumi JSON with the runs which had been processed at the moment
     # Should be the same as lumisToProcess in case if all jobs had executed successfully
-    crab_SingleMuB/results/processedLumis.json
+    **crab_SingleMuB/results/processedLumis.json**
 
     # Optional
     # Lumi JSON with the runs which had not yet been processed
     # Will not be created if all jobs had executed successfully
     # NB. This file will not be deleted if it was created previously
     #     You may want to delete it manualy after your last job had successfully executed
-    crab_SingleMuB/results/processedLumis.json
+    **crab_SingleMuB/results/processedLumis.json**
 
