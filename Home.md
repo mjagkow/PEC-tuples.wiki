@@ -1,6 +1,7 @@
 Grid campaign instructions
 
 Install the framework into a separate directory and set the environment with a [script](https://github.com/mjagkow/PEC-tuples/blob/master/cmssw.sh) provided in the package:
+
     cd analysis-root-dir # Whatever path you choose, no need to use this particular one;
                          # CMSSW will be installed here
     wget https://raw.githubusercontent.com/mjagkow/PEC-tuples/master/cmssw.sh
@@ -8,6 +9,7 @@ Install the framework into a separate directory and set the environment with a [
     ./cmssw.sh
 
 This will install the framework. Now you need to install the package itself:
+
     cd CMSSW_8_0_26_patch1/src
     eval `scramv1 runtime -sh` # expanded version of cmsenv
     mkdir Analysis
