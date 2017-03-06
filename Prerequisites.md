@@ -38,4 +38,4 @@ This will install the framework. Now you need to install the package itself:
     # eval `scramv1 runtime -sh`
     # scram b -j10
 
-Now as you're locked and loaded you can proceed to the active phase of GRID Campaign
+Now as you're locked and loaded you can proceed to the active phase of [GRID Campaign](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign).
