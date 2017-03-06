@@ -37,3 +37,5 @@ This will install the framework. Now you need to install the package itself:
     # cd analysis-root-path/CMSSW_8_0_26_patch1/src
     # eval `scramv1 runtime -sh`
     # scram b -j10
+
+Now as you're locked and loaded you can proceed to the active phase of GRID Campaign
