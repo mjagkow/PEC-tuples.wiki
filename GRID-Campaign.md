@@ -20,12 +20,15 @@ You normally sould be asked for a password to your certificate and in case of su
 
     Your proxy is valid until Tue Mar 07 04:56:20 CET 2017
 
+The CRAB environment is set up with the command:
+
+    source /cvmfs/cms.cern.ch/crab3/crab.sh
 
 CRAB configuration and other auxiliary files are already stored in `Analysis/PECTuples/grid`. You may choose a different place and copy/create your own CRAB configuration file; in this case you may need to change the path to the CMSSW configuration file which is stored in field `config.JobType.psetName` of `crabConfig.py`.
 
 The tasks have already been divided into several parts, which are described in `.json` files. You can also redistribute the tasks as you wish creating a new set of `samples_*.json` or even a single file for all datasets at once.
 
-You may also consider changing the number of events per one CRAB job, which is stored under `Data.unitsPerJob` in the JSON files. The official recomendation is to run CRAB task in `dryrun` to figure out the optimal number of units so the task runs roughly 8 hours. Sometimes the `dryrun` may be very time-consuming, so you may want to omit this step and leave the number at its default value, which is quite small, hence you will have more CRAB jobs and each job will be quite short (e.g. hours or less). This does not mean that the entire task should perform quickly; you will quickly exceed the job qouta and new jobs will start as soon as the former end, though the process will be quite smooth.
+You may also consider changing the number of events per one CRAB job, which is stored under `Data.unitsPerJob` in the JSON files. The official recomendation is to run each CRAB task in `dryrun` to figure out the optimal number of units so the task runs roughly 8 hours. Sometimes the `dryrun` may be very time-consuming, so you may want to omit this step and leave the number at its default value, which is quite small, hence you will have more CRAB jobs and each job will be quite short (e.g. hours or less). This does not mean that the entire task will perform quickly; instead you will quickly exceed the job qouta and new jobs will start as soon as the former ones end, though the process will be quite smooth.
 
 In order to run the tasks:
 
