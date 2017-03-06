@@ -49,4 +49,4 @@ This command will resubmit **only** jobs with `Failed` status, other jobs and th
 
     crab --force resubmit -d crab_SingleMuB --jobids=1,23,44,82
 
-In the end you should have multiples CRAB tasks with mostly all jobs successfully executed. Some jobs may still be running and some may fail. If >95% of jobs had run successfully it's not a big deal. In this case you may proceed to next step -- [collecting, merging and storing](https://github.com/mjagkow/PEC-tuples/wiki/Collecting-the-results) the results.
+In the end you should have multiples CRAB tasks with mostly all jobs successfully executed. Some jobs may still be running and some may fail. If >95% of jobs had run successfully it's not a big deal. In this case you may proceed to next step - [collecting, merging and storing](https://github.com/mjagkow/PEC-tuples/wiki/Collecting-the-results) the results.
