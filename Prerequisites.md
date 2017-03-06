@@ -1,6 +1,6 @@
-Grid campaign instructions
+This page will cover the actions you need to perform before you will be able to create and submit CRAB tasks. This includes setting up the environment, installing and building the framework.
 
-Install the framework into a separate directory and set the environment with a [script](https://github.com/mjagkow/PEC-tuples/blob/master/cmssw.sh) provided in the package:
+First you need to obtain a copy of CMSSW framework and install it into a dedicated directory; use a [script](https://github.com/mjagkow/PEC-tuples/blob/master/cmssw.sh) from the package to download required packages:
 
     # Whatever path you choose, no need to use this particular one
     # CMSSW will be installed here
@@ -10,10 +10,14 @@ Install the framework into a separate directory and set the environment with a [
     chmod +x cmssw.sh
     ./cmssw.sh
 
-This will install the framework. Now you need to install the package itself:
+Now you need to install the package itself:
 
     cd CMSSW_8_0_26_patch1/src
-    eval `scramv1 runtime -sh` # expanded version of cmsenv
+
+    # Expanded version of 'cmsenv'
+    # Use the latter if the expanded version doesn't work for you
+    eval `scramv1 runtime -sh` 
+
     mkdir Analysis
     cd Analysis
 
@@ -38,4 +42,4 @@ This will install the framework. Now you need to install the package itself:
     # eval `scramv1 runtime -sh`
     # scram b -j10
 
-Now as you're locked and loaded you can proceed to the active phase of [GRID Campaign](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign).
+Now you're locked and loaded and can proceed to the active phase of [GRID Campaign](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign).
