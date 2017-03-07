@@ -1,4 +1,10 @@
-The GRID tasks for 2016Charlie Campaign are currently distributed as following:
+To take part in GRID processing campaign read the following articles:
+* [Prerequisites](https://github.com/mjagkow/PEC-tuples/wiki/Prerequisites)
+* [GRID Campaign](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign)
+* [Collecting the results](https://github.com/mjagkow/PEC-tuples/wiki/Collecting-the-results)
+* [Final notes](https://github.com/mjagkow/PEC-tuples/wiki/Final-notes)
+
+The tasks for 2016Charlie GRID Campaign are currently distributed as following:
 
 * SingleMuon - Igor
 * SingleElectron - Georgy
