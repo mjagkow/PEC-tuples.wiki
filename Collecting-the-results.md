@@ -4,7 +4,7 @@ Read [previous chapter](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign
 **Attention**
 Some tasks will produce lots of output data, e.g. tens of GB. Please ensure you have enough disk quota (especialy when working on CERN AFS) before next step.
 
-## Collect
+### Collect
 
 When the task has successfully executed (or you don't want to wait for the rest <5%) you need to download the output ntuples and log files:
 
