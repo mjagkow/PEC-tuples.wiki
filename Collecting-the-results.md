@@ -1,7 +1,8 @@
 This page will cover the final step of the GRID Campaign - collecting, merging and storing output files.
 Read [previous chapter](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign) to know how to produce these files.
 
-### **Attention**
+**Attention**
+
 Some tasks will produce lots of output data, e.g. tens of GB. Please ensure you have enough disk quota (especialy when working on CERN AFS) before next step.
 
 ### Collect
