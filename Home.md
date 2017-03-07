@@ -11,5 +11,5 @@ The tasks for 2016Charlie GRID Campaign are currently distributed as following:
 * Single top - Georgy
 * TTbar, DY, Diboson - Maxim (?) (Petr??)
 * WJets - Lev
-* QCD part 1 (Mu) - none
+* QCD part 1 (Mu) - Igor
 * QCD part 2 (Mu, Ele) - none
