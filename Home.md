@@ -1,6 +1,6 @@
 To take part in GRID processing campaign read the following articles:
 * [Prerequisites](https://github.com/mjagkow/PEC-tuples/wiki/Prerequisites)
-* [GRID Campaign](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign)
+* [GRID processing](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign)
 * [Collecting the results](https://github.com/mjagkow/PEC-tuples/wiki/Collecting-the-results)
 * [Final notes](https://github.com/mjagkow/PEC-tuples/wiki/Final-notes)
 
