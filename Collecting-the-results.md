@@ -57,6 +57,7 @@ This will also produce few JSON files:
     crab_SingleMuB/results/processedLumis.json
 
 **Quick way:** assuming you have multiple CRAB task directories all aforementioned commands can be executed in one line for all tasks.
+
 **Warning:** with this approach you will likey run out of your AFS quota if executed in CERN AFS workspace. 
 
     for d in `find ./ -maxdepth 1 -name "crab_*"`; do crab out -d $d; crab log -d $d; crab report -d $d | tee $d/report.txt; done
@@ -75,6 +76,8 @@ Repeating the retrieval usualy solves this problem. Other less common issue is m
 In this case the files seem to be missing on Tier-2 for reasons unknown. If it concerns log files this might be none of a problem. If you miss `.root` files you may need to `crab --force resubmit --jobids=...` the corresponding jobs.
 
 ### Merge
+
+**Note:** script in the end of this section lets you to execute all below commands at once.
 
 **Attention:** the following step will produce virtually twice as much data on your disk. Ensure you have enough disk quota. Moving the entire CRAB task directory to a local storage before the following actions may be a good idea (see **Store** step for preferred destination).
 
@@ -99,6 +102,36 @@ If `mergeCrabRes.py` has run smoothly you can delete original output files:
 
 If you have accidently deleted/corrupted small output files or want to restore them for any other reason, go back to step **Collect** and you will be able to download them again from Tier-2 storage. You will need a proxy created using your GRID certificate.
 
+**Quick way:** `mergeCrabRes.py` can be executed along with repacking the logs in one turn using the following script:
+
+    #!/bin/bash
+    set -e
+
+    for taskName in `find ./ -maxdepth 1 -name "crab_*"`
+    do
+        cd ${taskName}/results/
+        mergeCrabRes.py -o merged/
+        mv -i merged/*.root ../
+        for logFile in `find ./ -maxdepth 1 -name "*.log.tar.gz"`
+        do
+            tar -xzf $logFile
+        done
+        tar -czf ../logs.tar.gz *.log *.xml
+        mv -i *.json ../
+        cd ../..
+    done
+
+Merged ntuples, repacked logs and JSON files will be moved from `results` subdirectory into CRAB task directory itself. If you haven't encountered any error or warning during execution then you can safely delete `results` directory:
+
+    rm -r crab_SinleMuB/results
+
+    # or in loop
+
+    for taskName in `find ./ -maxdepth 1 -name "crab_*"`
+    do
+        rm -r $taskName/results
+    done
+
 ### Store
 
 Processed and merged PEC-tuples are stored on scratch drive on pccms168:
@@ -110,17 +143,17 @@ Processed and merged PEC-tuples are stored on scratch drive on pccms168:
     # ("Who are you people?" - https://en.wikipedia.org/wiki/NATO_phonetic_alphabet)
     cd 2016Charlie
 
-Bare CRAB task folder with logs, JSONs and reports should be stored in `crab_logs` directory, while all PEC ntuples should be moved to iteration root (i.e. `2016Charlie/`). See the example:
+Bare CRAB task folder with logs, JSONs and reports should be stored in `crab_logs` directory, while all PEC ntuples should be moved to iteration root (i.e. `2016Charlie/`). Don't forget to rename the ntuples before you move them to a common storage. See the example:
 
     $ ls -1 2016Charlie
 
     crab_logs/
-    TTbar.part1.root
-    TTbar.part2.root
-    TTbar.part3.root
-    W2Jets1.part1.root
-    W2Jets1.part2.root
-    W2Jets2.part1.root
+    TTbar_sIW.part1.root
+    TTbar_sIW.part2.root
+    TTbar_sIW.part3.root
+    W2Jets1_kwn.part1.root
+    W2Jets1_kwn.part2.root
+    W2Jets2_kwn.part1.root
     ...
 
     $ ls -1 2016Charlie/crab_logs
@@ -135,15 +168,12 @@ Bare CRAB task folder with logs, JSONs and reports should be stored in `crab_log
     $ ls -1 2016Charlie/crab_logs/crab_TTbar
 
     inputs/
-    results/
-    crab.log
-    report.txt
-
-    $ ls -1 2016Charlie/crab_logs/crab_TTbar/results
-
+    logs.tar.gz
     inputDatasetLumis.json
     lumisToProcess.json
     processedLumis.json
+    crab.log
+    report.txt
 
 ***
 
