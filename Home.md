@@ -6,10 +6,10 @@ To take part in GRID processing campaign read the following articles:
 
 The tasks for 2016Charlie GRID Campaign are currently distributed as following:
 
-* [DONE] SingleMuon - Igor
-* [PART] SingleElectron - Georgy
-* [PART] Single top - Georgy
-* [PROC] TTbar, DY, Diboson - Petr
-* [PROC] WJets - Lev
-* [PROC] QCD part 1 (Mu) - Igor
-* [PROC] QCD part 2 (Mu, Ele) - Georgy
+    [DONE] SingleMuon            Igor
+    [PART] SingleElectron        Georgy
+    [PART] Single top            Georgy
+    [PROC] TTbar, DY, Diboson    Petr
+    [PROC] WJets                 Lev
+    [PROC] QCD part 1 (Mu)       Igor
+    [PROC] QCD part 2 (Mu, Ele)  Georgy
