@@ -5,6 +5,8 @@ Read [previous chapter](https://github.com/mjagkow/PEC-tuples/wiki/GRID-Campaign
 
 ### Collect
 
+**Note:** a more convinient way to run all commands at once is presented in the end of this paragraph.
+
 When the task has successfully executed (or you don't want to wait for the rest <5%) you need to download the output ntuples and log files:
 
     # Put your task name here
@@ -53,6 +55,24 @@ This will also produce few JSON files:
     # NB. This file will not be deleted if it was created previously
     #     You may want to delete it manualy after your last job had successfully executed
     crab_SingleMuB/results/processedLumis.json
+
+**Quick way:** assuming you have multiple CRAB task directories all aforementioned commands can be executed in one line for all tasks.
+**Warning:** with this approach you will likey run out of your AFS quota if executed in CERN AFS workspace. 
+
+    for d in `find ./ -maxdepth 1 -name "crab_*"`; do crab out -d $d; crab log -d $d; crab report -d $d | tee $d/report.txt; done
+
+This will loop through CRAB directories in current location, retrieve the results and logs and write the report. Check if all files have been retrieved successfully, run `crab out` or `crab log` manually if necessary. Common issue is checksum mismatch:
+
+    Warning: Failed retrieving sample_Dxr_148.root
+          22 (invalid argument) - transfer checksum mismatch source and destination checksums do not match a34b2399 != f9c4fbaa
+    Warning: as of 3.3.1510 CRAB3 is using an option to validate the checksum with lcg-cp/gfal-cp commands. You might get false positives since for some site this is not working. In that case please use the option --checksum=no
+
+Repeating the retrieval usualy solves this problem. Other less common issue is missing files:
+
+    Warning: Failed retrieving cmsRun_121.log.tar.gz
+          2 [se][ls][srm_invalid_path] no such file or directory
+
+In this case the files seem to be missing on Tier-2 for reasons unknown. If it concerns log files this might be none of a problem. If you miss `.root` files you may need to `crab --force resubmit --jobids=...` the corresponding jobs.
 
 ### Merge
 
